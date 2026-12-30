@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ESOL Entry 1 Classroom Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF4E8;
+    --surface: #FFFBF2;
+    --surface-soft: #F2E8D5;
+    --text: #0F172A;
+    --muted: #475569;
+    --accent: #1D4ED8;
+    --accent-soft: #DBEAFE;
+    --border: #CBBFA8;
+    --good: #166534;
+    --good-bg: #DCFCE7;
+    --warn: #92400E;
+    --warn-bg: #FEF3C7;
+    --danger: #991B1B;
+    --danger-bg: #FEE2E2;
+    --base-size: 18px;
+  }
+  [data-tint="blue"]   { --bg: #E6F0FD; --surface: #F2F7FF; --surface-soft: #DBE9FE; --border: #B6CCF0; }
+  [data-tint="mint"]   { --bg: #E6F7ED; --surface: #F3FBF6; --surface-soft: #D6F0E0; --border: #A9D4BA; }
+  [data-tint="yellow"] { --bg: #FBF6D9; --surface: #FEFCEB; --surface-soft: #F5EBB8; --border: #D8CB8B; }
+  [data-tint="cream"]  { --bg: #FBF4E8; --surface: #FFFBF2; --surface-soft: #F2E8D5; --border: #CBBFA8; }
+
+  * { box-sizing: border-box; }
+  html { font-size: var(--base-size); }
+  body {
+    margin: 0;
+    font-family: 'Lexend', 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .app-header {
+    background: #0F172A;
+    color: #F8FAFC;
+    padding: 0.7rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+  }
+  .header-row {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .ctrl-btn {
+    border: 1.5px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.34rem 0.6rem;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .ctrl-btn:hover, .ctrl-btn.active {
+    background: #FFFFFF;
+    color: #0F172A;
+  }
+  .swatch {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    border: 2px solid #FFFFFF;
+    cursor: pointer;
+    padding: 0;
+  }
+  .swatch.active { box-shadow: 0 0 0 2.5px #60A5FA; }
+
+  .nav-wrap {
+    max-width: 1200px;
+    margin: 0.75rem auto 0;
+    padding: 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .pill {
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.48rem 0.85rem;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .pill:hover { border-color: var(--accent); }
+  .pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .pill.toolkit {
+    background: #1E293B;
+    border-color: #1E293B;
+    color: #F8FAFC;
+  }
+  .pill.toolkit.active {
+    background: #0F766E;
+    border-color: #0F766E;
+  }
+
+  .main {
+    max-width: 1200px;
+    margin: 0.85rem auto 2.5rem;
+    padding: 0 1rem;
+  }
+
+  .subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.6rem;
+  }
+  .subtab {
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.45rem 0.85rem;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .subtab.active {
+    background: var(--text);
+    color: #FFFFFF;
+    border-color: var(--text);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.15rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+  .card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card h3 {
+    margin: 0.75rem 0 0.4rem;
+    font-size: 1.02rem;
+  }
+  .score-badge {
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: var(--good-bg);
+    color: var(--good);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--good);
+  }
+  .btn {
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.46rem 0.88rem;
+    border-radius: 9px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
+    cursor: pointer;
+  }
+  .btn.outline {
+    background: var(--surface);
+    color: var(--accent);
+  }
+  .btn.good { background: #15803D; border-color: #15803D; }
+  .btn.warn { background: #B45309; border-color: #B45309; }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.48rem;
+    margin: 0.55rem 0;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 0.9rem;
+  }
+  .match-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-top: 0.65rem;
+  }
+  .match-col-list {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .word-chip {
+    background: var(--surface-soft);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 0.6rem 0.8rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+  .word-chip:hover { border-color: var(--accent); }
+  .word-chip.highlight { background: var(--warn-bg); border-color: #D97706; }
+  .word-chip.matched { background: var(--good-bg); border-color: var(--good); color: var(--good); cursor: default; }
+  .word-chip.wrong { background: var(--danger-bg); border-color: var(--danger); }
+
+  .speak-icon {
+    background: rgba(29, 78, 216, 0.12);
+    color: var(--accent);
+    border: none;
+    border-radius: 6px;
+    padding: 0.12rem 0.35rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .speak-icon:hover { background: var(--accent); color: #FFFFFF; }
+
+  .flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.65rem;
+    margin-top: 0.65rem;
+  }
+  .big-flashcard {
+    background: var(--surface-soft);
+    border: 3px solid var(--accent);
+    border-radius: 18px;
+    padding: 2rem 1rem;
+    text-align: center;
+    margin: 0.75rem auto;
+    max-width: 520px;
+  }
+  .big-flashcard .fc-word {
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .boggle-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(74px, 108px));
+    gap: 0.6rem;
+    justify-content: center;
+    margin: 0.85rem auto;
+  }
+  .boggle-tile {
+    aspect-ratio: 1 / 1;
+    background: var(--surface-soft);
+    border: 3px solid var(--text);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.08s ease, background 0.12s ease;
+  }
+  .boggle-tile:active { transform: scale(0.94); }
+  .boggle-tile.bonus { background: #FEF08A; border-color: #CA8A04; }
+  .boggle-tile.picked {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: #1E3A8A;
+  }
+  .boggle-word-bar {
+    min-height: 2.75rem;
+    background: var(--surface-soft);
+    border: 2px dashed var(--accent);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    max-width: 340px;
+    margin: 0.5rem auto;
+    padding: 0.25rem 0.75rem;
+  }
+  .found-words-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+    justify-content: center;
+  }
+  .timer-display {
+    font-size: 1.55rem;
+    font-weight: 800;
+    text-align: center;
+    padding: 0.3rem 0.75rem;
+    background: #0F172A;
+    color: #FFFFFF;
+    border-radius: 10px;
+    min-width: 96px;
+  }
+
+  .cw-wrap { overflow-x: auto; margin-top: 0.5rem; }
+  .cw-grid {
+    display: inline-grid;
+    gap: 2px;
+    background: #0F172A;
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .cw-cell {
+    width: 44px;
+    height: 44px;
+    background: #0F172A;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cw-cell.white { background: var(--surface); }
+  .cw-num {
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: #334155;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .cw-input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    padding-top: 6px;
+  }
+  .cw-input:focus { outline: 3px solid var(--accent); background: #EFF6FF; }
+  .cw-input.ok { background: var(--good-bg); color: var(--good); }
+  .cw-input.bad { background: var(--danger-bg); color: var(--danger); }
+  .cw-clues {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 0.85rem;
+  }
+
+  .script-line {
+    padding: 0.55rem 0.8rem;
+    border-radius: 10px;
+    margin-bottom: 0.4rem;
+    border-left: 5px solid transparent;
+    background: var(--surface-soft);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    transition: opacity 0.15s;
+  }
+  .script-line.dim { opacity: 0.25; }
+  .script-line.focus {
+    background: #FEF9C3;
+    border-left-color: #CA8A04;
+    font-weight: 600;
+  }
+  .role-name { font-weight: 800; color: var(--accent); margin-right: 0.35rem; }
+
+  .sign-card {
+    border-radius: 12px;
+    padding: 0.95rem 0.7rem;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    border: 3px solid #0F172A;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 112px;
+    gap: 0.3rem;
+  }
+  .sign-green { background: #15803D; color: #FFFFFF; border-color: #14532D; }
+  .sign-red { background: #DC2626; color: #FFFFFF; border-color: #7F1D1D; }
+  .sign-blue { background: #1D4ED8; color: #FFFFFF; border-color: #1E3A8A; }
+  .sign-yellow { background: #FACC15; color: #0F172A; border-color: #0F172A; }
+  .sign-soft { background: var(--surface-soft); color: #0F172A; border-color: #0F172A; }
+  .sign-sub { font-size: 0.74rem; font-weight: 600; opacity: 0.92; }
+
+  .alpha-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 0.5rem;
+  }
+  .alpha-tile {
+    background: var(--surface-soft);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 0.6rem 0.25rem;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+  }
+  .alpha-tile:hover { border-color: var(--accent); }
+  .alpha-tile.tricky { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
+  .alpha-tile .alpha-cue { font-size: 0.68rem; font-weight: 600; color: var(--muted); display: block; margin-top: 0.15rem; }
+
+  .form-box {
+    border: 2px solid #0F172A;
+    border-radius: 12px;
+    padding: 1rem;
+    background: var(--surface-soft);
+  }
+  .form-field { margin-bottom: 0.7rem; }
+  .form-field label { display: block; font-weight: 700; margin-bottom: 0.2rem; font-size: 0.9rem; }
+  .form-input {
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .hidden { display: none !important; }
+  .muted { color: var(--muted); font-size: 0.86rem; }
+  .badge-note {
+    background: var(--surface-soft);
+    border-left: 4px solid var(--accent);
+    padding: 0.55rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+  }
+
+  @media print {
+    .app-header, .nav-wrap, .subtabs, .no-print, .btn-row { display: none !important; }
+    body { background: #FFFFFF !important; color: #000000 !important; }
+    .card { border: none !important; box-shadow: none !important; padding: 0 !important; background: #FFFFFF !important; }
+    .cw-cell { width: 38px; height: 38px; border: 1px solid #000000; }
+    .cw-cell.white { background: #FFFFFF !important; }
+    .cw-input { color: #000000 !important; }
+  }
+</style>
+</head>
+<body data-tint="cream">
+
+<header class="app-header">
+  <div class="header-row">
+    <div class="brand">
+      <span>📘</span>
+      <span>ESOL Entry 1 Classroom Board</span>
+    </div>
+    <div class="controls">
+      <button class="swatch active" data-set-tint="cream" style="background:#FBF4E8;" title="Soft Cream" aria-label="Soft Cream"></button>
+      <button class="swatch" data-set-tint="blue" style="background:#E6F0FD;" title="Pale Blue" aria-label="Pale Blue"></button>
+      <button class="swatch" data-set-tint="mint" style="background:#E6F7ED;" title="Soft Mint" aria-label="Soft Mint"></button>
+      <button class="swatch" data-set-tint="yellow" style="background:#FBF6D9;" title="Pale Yellow" aria-label="Pale Yellow"></button>
+      <button class="ctrl-btn" id="fontDown" title="Smaller text">A−</button>
+      <button class="ctrl-btn" id="fontUp" title="Larger text">A+</button>
+      <button class="ctrl-btn active" data-case="mix">Aa</button>
+      <button class="ctrl-btn" data-case="upper">ABC</button>
+      <button class="ctrl-btn" data-case="lower">abc</button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <div class="pill-group" id="weekNav"></div>
+  <div class="pill-group" id="toolkitNav">
+    <button class="pill toolkit" data-toolkit="alphabet">Aa–Zz Alphabet</button>
+    <button class="pill toolkit" data-toolkit="signs">Everyday Signs</button>
+    <button class="pill toolkit" data-toolkit="forms">Form Filling</button>
+  </div>
+</div>
+
+<main class="main" id="appMain"></main>
+
+<script>
+const GLUE_WORDS = [
+  "the","is","are","was","you","to","for","with","not","have",
+  "from","please","thank","your","this","that","and","but","in","on"
+];
+
+const KEY_WORDS = {
+  a:"apple", b:"bus", c:"cat", d:"door", e:"egg", f:"fish", g:"go", h:"hat",
+  i:"in", j:"job", k:"key", l:"leg", m:"milk", n:"name", o:"open", p:"pen",
+  q:"quick", r:"road", s:"shop", t:"ten", u:"up", v:"van", w:"week", x:"box",
+  y:"yes", z:"zoo"
+};
+
+const TRICKY_LETTERS = new Set(["b","d","p","q","n","u","m","w","l","i"]);
+
+const WORD_MATCH_LIST = [
+  "name","address","postcode","nationality","open","closed","exit","form","sign","email"
+];
+
+const WEEKS = [
+  {
+    id: "w1", label: "Week 1/2", theme: "Our Lives, Community & Clubs",
+    decoding: {
+      patterns: [
+        { tile: "a / e / i", words: ["cat", "bag", "pen", "ten", "pin", "sit"] },
+        { tile: "o / u", words: ["hot", "top", "bus", "run", "cup", "sun"] },
+        { tile: "CVCC", words: ["desk", "help", "hand", "send", "best", "list"] },
+        { tile: "e vs i", words: ["pen", "pin", "set", "sit", "ten", "tin"] }
+      ],
+      chunking: ["ad-dress", "post-code", "num-ber"],
+      sightWords: ["name","address","postcode","nationality","club","room","open","closed","free","form"]
+    },
+    games: {
+      boggle: { tiles: ["P","E","N","S","I","T","C","A","B"], bonus: "E", hint: "Build short-vowel CVC words (e.g. pen, sit, cat, bag)!" },
+      minPair: { label: "e vs i Code", pairs: [["1","pen"],["2","pin"],["3","set"],["4","sit"],["5","ten"],["6","tin"]], pin: "2-5-1-4", pinWords: "pin – ten – pen – sit" },
+      ladder: ["cat", "hat", "hot", "lot", "let", "set", "sit"],
+      oddOneOut: [
+        { words: ["pen", "ten", "pin", "men"], odd: "pin", reason: "'pin' has the short i sound." },
+        { words: ["bus", "run", "cup", "top"], odd: "top", reason: "'top' has the short o sound." }
+      ],
+      anagrams: [
+        { scrambled: "EMNA", answer: "NAME" },
+        { scrambled: "NEOP", answer: "OPEN" },
+        { scrambled: "BLUC", answer: "CLUB" },
+        { scrambled: "PLEH", answer: "HELP" }
+      ]
+    },
+    crossword: {
+      cols: 7, rows: 6,
+      grid: [
+        ["C","L","U","B","","",""],
+        ["","","","O","","",""],
+        ["","","","O","P","E","N"],
+        ["","","","K","","","A"],
+        ["","","","","","","M"],
+        ["","","","F","R","E","E"]
+      ],
+      nums: { "0,0": 1, "0,3": 2, "2,3": 3, "2,6": 4, "5,3": 5 },
+      across: [
+        "1. A group you join at college (4)",
+        "3. Opposite of closed (4)",
+        "5. Costs £0 (4)"
+      ],
+      down: [
+        "2. Something you read (4)",
+        "4. First ___ and surname (4)"
+      ]
+    },
+    theatre: {
+      title: "At the Community Centre Desk",
+      roles: ["Narrator","Sam","Ali","Mia"],
+      lines: [
+        { r: "Narrator", t: "It is Monday morning. The centre desk is open." },
+        { r: "Sam", t: "Good morning. Can I help you today?" },
+        { r: "Ali", t: "Yes, please. I want to join the gaming club." },
+        { r: "Sam", t: "No problem. Please fill in this short form." },
+        { r: "Mia", t: "Excuse me, do I need to write in block capitals?" },
+        { r: "Sam", t: "Yes, please. It helps us read your name clearly." },
+        { r: "Ali", t: "I have written my first name and surname." },
+        { r: "Sam", t: "Great. Now add your address, postcode, and nationality." },
+        { r: "Ali", t: "Is this box for my mobile number?" },
+        { r: "Sam", t: "Yes, that is right. Check every digit." },
+        { r: "Mia", t: "Do I have to pay to join the club?" },
+        { r: "Sam", t: "No, it is free! Just sign at the bottom." },
+        { r: "Ali", t: "Thank you very much for your help." },
+        { r: "Narrator", t: "Both learners get their club cards and smile." }
+      ],
+      limerick: [
+        "A learner named Ben lost his pen,",
+        "He looked on the desk once again.",
+        "He checked in his bag,",
+        "Saw a bright yellow tag,",
+        "And laughed as he found it at ten!"
+      ]
+    },
+    maths: {
+      title: "Bus Fare & Club Snack",
+      clues: ["A single bus ticket costs £2.50.", "Sam pays with a £5 note.", "He buys two tickets: one for himself and one for his friend."],
+      question: "How much change does Sam get back?",
+      answer: "£0.00! Two tickets cost £2.50 + £2.50 = £5.00, so there is no change."
+    }
+  },
+  {
+    id: "w3", label: "Week 3/4", theme: "Food, Health, Wellbeing & Independence",
+    decoding: {
+      patterns: [
+        { tile: "ch / sh", words: ["chop", "lunch", "check", "shop", "cash", "wash"] },
+        { tile: "th / ck", words: ["this", "that", "thank", "back", "pack", "sick"] },
+        { tile: "st / sp", words: ["stop", "step", "spot", "list"] },
+        { tile: "tr / pl", words: ["tram", "trip", "plan", "plus"] }
+      ],
+      chunking: ["phar-ma-cy", "cli-nic", "tab-let"],
+      sightWords: ["milk","shop","stop","clinic","pharmacy","danger","exit","hospital","halal","sale"]
+    },
+    games: {
+      boggle: { tiles: ["S","H","O","P","C","K","T","L","A"], bonus: "SH", hint: "Spot digraphs SH, CH, CK, and blends ST, SP!" },
+      minPair: { label: "Digraph & Blend Code", pairs: [["1","shop"],["2","chop"],["3","cash"],["4","back"],["5","stop"],["6","step"]], pin: "1-4-6-2", pinWords: "shop – back – step – chop" },
+      ladder: ["pin", "pan", "plan", "clan", "clap", "slap", "stop"],
+      oddOneOut: [
+        { words: ["shop", "ship", "cash", "stop"], odd: "stop", reason: "'stop' starts with st, not sh." },
+        { words: ["back", "sick", "check", "chat"], odd: "chat", reason: "'chat' ends with t, not ck." }
+      ],
+      anagrams: [
+        { scrambled: "KILM", answer: "MILK" },
+        { scrambled: "POTS", answer: "STOP" },
+        { scrambled: "POHS", answer: "SHOP" },
+        { scrambled: "SACH", answer: "CASH" }
+      ]
+    },
+    crossword: {
+      cols: 7, rows: 5,
+      grid: [
+        ["S","T","O","P","","",""],
+        ["","R","","","","",""],
+        ["M","I","L","K","","",""],
+        ["","P","","","","",""],
+        ["","","","","","",""]
+      ],
+      nums: { "0,0": 1, "0,1": 2, "2,0": 3 },
+      across: [
+        "1. Red traffic sign (4)",
+        "3. White drink from the shop (4)"
+      ],
+      down: [
+        "2. A short journey (4)"
+      ]
+    },
+    theatre: {
+      title: "At the Local Shop & Pharmacy",
+      roles: ["Narrator","Lee","Nadia","Cashier"],
+      lines: [
+        { r: "Narrator", t: "Lee and Nadia stop at the corner shop after class." },
+        { r: "Nadia", t: "Let us check our shopping list first." },
+        { r: "Lee", t: "We need milk, bread, and a pack of rice." },
+        { r: "Cashier", t: "Hello! The milk is at the back on the left." },
+        { r: "Nadia", t: "Thank you. Is the shop open late today?" },
+        { r: "Cashier", t: "Yes, we close at eight o'clock." },
+        { r: "Lee", t: "Look at the yellow sign. The bread is on sale." },
+        { r: "Nadia", t: "Great, that helps us stick to our plan." },
+        { r: "Cashier", t: "Anything else? Do you need a bag?" },
+        { r: "Lee", t: "No thank you, we brought our own bag." },
+        { r: "Nadia", t: "Also, where is the nearest pharmacy?" },
+        { r: "Cashier", t: "Walk past the bus stop and turn left at the clinic." },
+        { r: "Lee", t: "Thank you so much. Have a good day!" },
+        { r: "Narrator", t: "They pay and head straight to the pharmacy." }
+      ],
+      limerick: [
+        "Young Mick had a list for the shop,",
+        "He ran to the corner non-stop.",
+        "He picked up some milk,",
+        "As smooth as white silk,",
+        "Then carried it back to the top!"
+      ]
+    },
+    maths: {
+      title: "Shopping Basket Total",
+      clues: ["Milk costs £1.50.", "A loaf of bread costs £1.20.", "A pack of rice costs £2.30."],
+      question: "What is the total cost of the three items?",
+      answer: "£5.00 (£1.50 + £1.20 = £2.70; £2.70 + £2.30 = £5.00)."
+    }
+  },
+  {
+    id: "w5", label: "Week 5/6", theme: "Out & About in Our City",
+    decoding: {
+      patterns: [
+        { tile: "ai / ay", words: ["rain", "train", "day", "pay"] },
+        { tile: "ee / ea", words: ["week", "see", "read", "cheap"] },
+        { tile: "oa / oo", words: ["coat", "road", "room", "food", "book", "good"] },
+        { tile: "Split Digraph", words: ["name", "date", "time", "five", "home", "phone"] }
+      ],
+      chunking: ["mu-se-um", "plat-form", "sta-tion"],
+      sightWords: ["ticket","tram","train","exit","entry","platform","today","road","time","phone"]
+    },
+    games: {
+      boggle: { tiles: ["R","A","I","N","D","Y","T","E","P"], bonus: "AI", hint: "Spot AI, AY, or EE vowel teams!" },
+      minPair: { label: "Long Vowel & oo Code", pairs: [["1","rain"],["2","day"],["3","read"],["4","room"],["5","book"],["6","time"]], pin: "1-4-5-6", pinWords: "rain – room – book – time" },
+      ladder: ["rain", "pain", "paid", "said", "sand", "land", "lane"],
+      oddOneOut: [
+        { words: ["room", "food", "school", "book"], odd: "book", reason: "'book' has the short oo sound." },
+        { words: ["coat", "road", "boat", "read"], odd: "read", reason: "'read' uses ea, not oa." }
+      ],
+      anagrams: [
+        { scrambled: "NARIT", answer: "TRAIN" },
+        { scrambled: "DAOR", answer: "ROAD" },
+        { scrambled: "EMIT", answer: "TIME" },
+        { scrambled: "KEWE", answer: "WEEK" }
+      ]
+    },
+    crossword: {
+      cols: 7, rows: 5,
+      grid: [
+        ["T","R","A","I","N","",""],
+        ["","O","","","","",""],
+        ["","A","","","","",""],
+        ["","D","A","Y","","",""],
+        ["","","","","","",""]
+      ],
+      nums: { "0,0": 1, "0,1": 2, "3,1": 3 },
+      across: [
+        "1. Runs on rails between stations (5)",
+        "3. Opposite of night (3)"
+      ],
+      down: [
+        "2. Cars drive on the ___ (4)"
+      ]
+    },
+    theatre: {
+      title: "Waiting at the Station",
+      roles: ["Narrator","Omar","Tessa","Staff"],
+      lines: [
+        { r: "Narrator", t: "It is raining outside the train station." },
+        { r: "Omar", t: "Excuse me, which platform is the train to Leeds?" },
+        { r: "Staff", t: "Platform two. Go past the blue sign and turn right." },
+        { r: "Tessa", t: "Do we pay on the train or at the desk?" },
+        { r: "Staff", t: "Please buy a cheap return ticket at the desk first." },
+        { r: "Omar", t: "Oh! What time does the next train leave?" },
+        { r: "Staff", t: "In ten minutes. Look at the screen above the exit." },
+        { r: "Tessa", t: "Thank you. Let us walk fast so we do not miss it." },
+        { r: "Omar", t: "Hold your coat, Tessa. The floor is wet near the door." },
+        { r: "Tessa", t: "Good spot! I see the yellow caution sign now." },
+        { r: "Staff", t: "Have your tickets ready to show at the gate." },
+        { r: "Omar", t: "Here they are. One return and one single." },
+        { r: "Staff", t: "All good. Have a safe trip today!" },
+        { r: "Narrator", t: "They reach platform two with three minutes to spare." }
+      ],
+      limerick: [
+        "We waited all day in the rain,",
+        "For a cheap morning ticket and train.",
+        "Then a sign on the wall,",
+        "Showed the exit for all,",
+        "And we read it again and again!"
+      ]
+    },
+    maths: {
+      title: "Arrival Time",
+      clues: ["The tram leaves the stop at 09:15.", "The journey takes 25 minutes.", "It then takes 5 minutes to walk from the stop to college."],
+      question: "What time do you arrive at college?",
+      answer: "09:45 (09:15 + 25 min = 09:40; + 5 min = 09:45)."
+    }
+  },
+  {
+    id: "w7", label: "Week 7/8", theme: "Smart Shopping, Digital Safety & Home Life",
+    decoding: {
+      patterns: [
+        { tile: "2-Syllable", words: ["or-der", "con-tract", "ket-tle", "lim-it", "re-turn"] },
+        { tile: "Silent!", words: ["receipt", "sign", "hour", "know", "write"] },
+        { tile: "-s / -ing", words: ["shops", "bills", "reading", "buying", "checking"] },
+        { tile: "-ed Endings", words: ["called", "leaked", "waited", "fixed", "signed"] }
+      ],
+      chunking: ["re-ceipt", "de-liv-er", "mes-sage"],
+      sightWords: ["receipt","refund","order","scam","email","contract","deposit","repair","recycle","bill"]
+    },
+    games: {
+      boggle: { tiles: ["R","E","T","U","N","S","C","A","M"], bonus: "ED", hint: "Spot everyday home, shopping, and -S/-ED words!" },
+      minPair: { label: "Ending & Silent Code", pairs: [["1","call"],["2","called"],["3","fix"],["4","fixed"],["5","receipt"],["6","sign"]], pin: "2-5-4-6", pinWords: "called – receipt – fixed – sign" },
+      ladder: ["fin", "fine", "line", "mine", "time", "home", "hope"],
+      oddOneOut: [
+        { words: ["receipt", "sign", "hour", "cash"], odd: "cash", reason: "'cash' has no silent letters." },
+        { words: ["called", "fixed", "signed", "shop"], odd: "shop", reason: "'shop' has no -ed ending." }
+      ],
+      anagrams: [
+        { scrambled: "MASC", answer: "SCAM" },
+        { scrambled: "RUOH", answer: "HOUR" },
+        { scrambled: "NIGS", answer: "SIGN" },
+        { scrambled: "EMOH", answer: "HOME" }
+      ]
+    },
+    crossword: {
+      cols: 7, rows: 5,
+      grid: [
+        ["R","E","C","E","I","P","T"],
+        ["","","","M","","",""],
+        ["","","","A","","",""],
+        ["","","","I","","",""],
+        ["B","I","L","L","","",""]
+      ],
+      nums: { "0,0": 1, "0,3": 2, "4,0": 3 },
+      across: [
+        "1. Paper proof you paid (silent p) (7)",
+        "3. Money you must pay for gas or water (4)"
+      ],
+      down: [
+        "2. Electronic message sent online (5)"
+      ]
+    },
+    theatre: {
+      title: "Real or Scam? Checking an Order Email",
+      roles: ["Narrator","Maya","Dan","Advisor"],
+      lines: [
+        { r: "Narrator", t: "Maya gets a message on her phone about a parcel." },
+        { r: "Maya", t: "Dan, look at this text. It says pay £2 right now." },
+        { r: "Dan", t: "Wait! Check the email address and the spelling." },
+        { r: "Maya", t: "Oh, the link looks strange and says URGENT!" },
+        { r: "Advisor", t: "Good catch. Real companies never rush you with weird links." },
+        { r: "Dan", t: "Always check your real order confirmation email first." },
+        { r: "Maya", t: "My real receipt shows the order number and return date." },
+        { r: "Advisor", t: "Exactly. Never click a link or share your bank code." },
+        { r: "Maya", t: "I will delete this scam text and block the number." },
+        { r: "Dan", t: "That keeps your money and your phone safe." },
+        { r: "Narrator", t: "Maya checks her real tracking email and smiles." }
+      ],
+      limerick: [
+        "A message popped up on my phone,",
+        "Saying 'PAY NOW!' in a very loud tone.",
+        "I checked my receipt,",
+        "Kept my bank details neat,",
+        "And left that fake link all alone!"
+      ]
+    },
+    maths: {
+      title: "SIM Deal Comparison",
+      clues: ["Deal A costs £10 a month for 10GB data (30-day rolling).", "Deal B costs £8 a month for 10GB data (12-month contract)."],
+      question: "How much cheaper is Deal B over a full year (12 months)?",
+      answer: "£24 (£2 × 12 months = £24 saved)."
+    }
+  },
+  {
+    id: "w9", label: "Week 9/10", theme: "Jobs, Shifts, CAP 2 Mock Exam & Targeted Practice",
+    decoding: {
+      patterns: [
+        { tile: "Work Words", words: ["ap-pli-ca-tion", "man-a-ger", "o-ver-time", "full-time"] },
+        { tile: "Exam Words", words: ["ap-point-ment", "re-cep-tion", "in-for-ma-tion", "na-tion-al-i-ty"] },
+        { tile: "-er Jobs", words: ["worker", "driver", "helper", "cashier"] },
+        { tile: "Safety", words: ["safe-ty", "dan-ger", "e-mer-gen-cy", "wet floor"] }
+      ],
+      chunking: ["ap-point-ment", "re-cep-tion", "man-a-ger"],
+      sightWords: ["appointment","reception","manager","overtime","availability","safety","worker","driver","signature","email"]
+    },
+    games: {
+      boggle: { tiles: ["W","O","R","K","E","D","S","I","N"], bonus: "ED", hint: "Find base words and add -ED or -ER!" },
+      minPair: { label: "Chunk & Suffix Code", pairs: [["1","work"],["2","worker"],["3","worked"],["4","manager"],["5","reception"],["6","safety"]], pin: "2-5-3-6", pinWords: "worker – reception – worked – safety" },
+      ladder: ["work", "word", "cord", "card", "care", "case", "cash"],
+      oddOneOut: [
+        { words: ["worker", "driver", "manager", "read"], odd: "read", reason: "'read' does not end with -er." },
+        { words: ["appointment", "reception", "safety", "cat"], odd: "cat", reason: "'cat' is a 1-syllable word." }
+      ],
+      anagrams: [
+        { scrambled: "KROW", answer: "WORK" },
+        { scrambled: "REVI-D", answer: "DRIVER" },
+        { scrambled: "EATS-FY", answer: "SAFETY" },
+        { scrambled: "WONK", answer: "KNOW" }
+      ]
+    },
+    crossword: {
+      cols: 7, rows: 6,
+      grid: [
+        ["","","","D","","",""],
+        ["","W","O","R","K","E","R"],
+        ["","","","I","","",""],
+        ["","","","V","","",""],
+        ["","","","E","X","I","T"],
+        ["","","","R","","",""]
+      ],
+      nums: { "0,3": 1, "1,1": 2, "4,3": 3 },
+      across: [
+        "2. A person who has a job (6)",
+        "3. Green sign showing the way out (4)"
+      ],
+      down: [
+        "1. Someone who drives a bus or van (6)"
+      ]
+    },
+    theatre: {
+      title: "Checking In at Reception",
+      roles: ["Narrator","Sara","Manager","Reception"],
+      lines: [
+        { r: "Narrator", t: "Sara arrives ten minutes early for her job chat." },
+        { r: "Reception", t: "Good morning. Do you have an appointment today?" },
+        { r: "Sara", t: "Yes, my name is Sara. I am seeing the manager at ten." },
+        { r: "Reception", t: "Please sign in here and take a visitor badge." },
+        { r: "Sara", t: "Thank you. Do I need to write my email address too?" },
+        { r: "Reception", t: "No, just your name and the time you arrived." },
+        { r: "Manager", t: "Hello Sara! Thank you for coming on time." },
+        { r: "Sara", t: "Hello! Nice to meet you. I am excited to work here." },
+        { r: "Manager", t: "Have you worked in a busy shop before?" },
+        { r: "Sara", t: "Yes, I worked as a weekend helper for one year." },
+        { r: "Manager", t: "Great. We also ask workers to keep every receipt." },
+        { r: "Sara", t: "I know how to check totals and give clear change." },
+        { r: "Manager", t: "Perfect. Let us walk to the office and chat more." },
+        { r: "Narrator", t: "Sara feels proud and ready for the interview." }
+      ],
+      limerick: [
+        "I walked to reception at ten,",
+        "With my receipt, my form, and my pen.",
+        "I signed my own name,",
+        "The manager came,",
+        "And asked me to start right there then!"
+      ]
+    },
+    maths: {
+      title: "Shift Pay Calculation",
+      clues: ["A shop worker earns £12 per hour.", "They work a 4-hour shift on Saturday.", "They spend £4 on the bus there and back."],
+      question: "How much money do they keep after paying for the bus?",
+      answer: "£44 (4 × £12 = £48; £48 − £4 = £44)."
+    }
+  }
+];
+
+const SIGNS = [
+  { group: "Safety", label: "EXIT", sub: "Way out", cls: "sign-green", icon: "🚪" },
+  { group: "Safety", label: "FIRE EXIT", sub: "Emergency", cls: "sign-green", icon: "🔥" },
+  { group: "Safety", label: "FIRST AID", sub: "Help", cls: "sign-green", icon: "✚" },
+  { group: "Safety", label: "DANGER", sub: "Stop / Care", cls: "sign-red", icon: "⚠️" },
+  { group: "Safety", label: "NO SMOKING", sub: "Not allowed", cls: "sign-red", icon: "🚭" },
+  { group: "Safety", label: "NO FOOD & DRINK", sub: "Not allowed", cls: "sign-red", icon: "🚫" },
+  { group: "Safety", label: "CAUTION: WET FLOOR", sub: "Slippery", cls: "sign-yellow", icon: "⚠️" },
+  { group: "Shops", label: "OPEN", sub: "Come in", cls: "sign-green", icon: "🟢" },
+  { group: "Shops", label: "CLOSED", sub: "Not open", cls: "sign-red", icon: "🔴" },
+  { group: "Shops", label: "PUSH", sub: "Door", cls: "sign-blue", icon: "➡️" },
+  { group: "Shops", label: "PULL", sub: "Door", cls: "sign-blue", icon: "⬅️" },
+  { group: "Shops", label: "BARCODE", sub: "Scan to pay", cls: "sign-soft", icon: "║▌║" },
+  { group: "Shops", label: "£ / % OFF", sub: "Price / Sale", cls: "sign-yellow", icon: "💷" },
+  { group: "Travel & Services", label: "HOSPITAL", sub: "H sign", cls: "sign-blue", icon: "🅷" },
+  { group: "Travel & Services", label: "PHARMACY", sub: "Medicine", cls: "sign-green", icon: "✛" },
+  { group: "Travel & Services", label: "TOILETS", sub: "WC", cls: "sign-blue", icon: "🚻" },
+  { group: "Travel & Services", label: "RECEPTION", sub: "Ask here", cls: "sign-blue", icon: "ℹ️" },
+  { group: "Travel & Services", label: "BUS STOP", sub: "Wait here", cls: "sign-soft", icon: "🚌" }
+];
+
+const FORM_WORDS = [
+  "First name","Surname / Family name","Nationality","Date of birth (DOB)","Address",
+  "Postcode","Telephone / Mobile","Email address","Emergency phone","Signature",
+  "Date","Block capitals","Tick ONE (✓)","Circle","Office use only"
+];
+
+let state = {
+  mode: "week",
+  weekIdx: 0,
+  subtab: "decoding",
+  gameTab: "boggle",
+  alphaTab: "chart",
+  audioMode: "name",
+  flashMode: false,
+  flashIdx: 0,
+  caseMode: "mix",
+  fontSize: 18,
+  showGlue: false,
+  roleFilter: "ALL",
+  clueStep: 0,
+  showMathAns: false,
+  hideSignLabels: false,
+  showModelForm: false,
+  timerSec: 60,
+  timerId: null,
+  boggleTiles: null,
+  bogglePicked: [],
+  boggleWords: [],
+  boggleScore: 0,
+  boggleMsg: "",
+  mpTarget: null,
+  mpScore: 0,
+  mpTotal: 0,
+  mpFeedback: "",
+  cwVals: {},
+  cwStatus: {},
+  matchLeft: null,
+  matchedSet: new Set()
+};
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB";
+  u.rate = 0.95;
+  window.speechSynthesis.speak(u);
+}
+
+function speakBtn(text) {
+  const safe = text.replace(/'/g, "\\'");
+  return `<button class="speak-icon" title="Listen" onclick="event.stopPropagation();speak('${safe}')">🔊</button>`;
+}
+
+function fmtCase(str) {
+  if (state.caseMode === "upper") return str.toUpperCase();
+  if (state.caseMode === "lower") return str.toLowerCase();
+  return str;
+}
+
+function renderWeekNav() {
+  document.getElementById("weekNav").innerHTML = WEEKS.map((w, i) => `
+    <button class="pill ${state.mode === 'week' && state.weekIdx === i ? 'active' : ''}" data-week="${i}">${w.label}</button>
+  `).join("");
+  document.querySelectorAll("#toolkitNav .pill").forEach(btn => {
+    btn.classList.toggle("active", state.mode === btn.dataset.toolkit);
+  });
+}
+
+function render() {
+  renderWeekNav();
+  const main = document.getElementById("appMain");
+  if (state.mode === "alphabet") { main.innerHTML = renderAlphabet(); bindAlphabet(); return; }
+  if (state.mode === "signs") { main.innerHTML = renderSigns(); bindSigns(); return; }
+  if (state.mode === "forms") { main.innerHTML = renderForms(); bindForms(); return; }
+
+  const w = WEEKS[state.weekIdx];
+  const tabs = [
+    ["decoding","Decoding & Sight Words"],
+    ["games","Word Games"],
+    ["crossword","Crossword"],
+    ["theatre","Reader's Theatre"],
+    ["maths","FS Maths Riddle"]
+  ];
+
+  let body = "";
+  if (state.subtab === "decoding") body = renderDecoding(w);
+  if (state.subtab === "games") body = renderGames(w);
+  if (state.subtab === "crossword") body = renderCrossword(w);
+  if (state.subtab === "theatre") body = renderTheatre(w);
+  if (state.subtab === "maths") body = renderMaths(w);
+
+  main.innerHTML = `
+    <div style="margin-bottom:0.4rem;">
+      <strong style="font-size:1.15rem;">${w.label}:</strong> <span class="muted">${w.theme}</span>
+    </div>
+    <div class="subtabs">
+      ${tabs.map(([id,lbl]) => `<button class="subtab ${state.subtab === id ? 'active' : ''}" data-subtab="${id}">${lbl}</button>`).join("")}
+    </div>
+    ${body}
+  `;
+
+  document.querySelectorAll("[data-subtab]").forEach(b => {
+    b.onclick = () => {
+      stopTimer();
+      state.subtab = b.dataset.subtab;
+      state.clueStep = 0;
+      state.showMathAns = false;
+      state.roleFilter = "ALL";
+      state.flashIdx = 0;
+      render();
+    };
+  });
+
+  bindWeekEvents(w);
+}
+
+function renderDecoding(w) {
+  const words = w.decoding.sightWords;
+  const currentWord = words[state.flashIdx % words.length];
+  return `
+    <div class="card">
+      <h2>Decoding Patterns</h2>
+      <div class="grid-2">
+        ${w.decoding.patterns.map(p => `
+          <div style="background:var(--surface-soft);padding:0.75rem;border-radius:12px;border:2px solid var(--border);">
+            <div style="font-size:1.3rem;font-weight:800;color:var(--accent);margin-bottom:0.35rem;">${fmtCase(p.tile)}</div>
+            <div class="btn-row" style="margin:0;">
+              ${p.words.map(wd => `<span class="word-chip" style="font-size:1.05rem;padding:0.35rem 0.65rem;" onclick="speak('${wd}')">${fmtCase(wd)} ${speakBtn(wd)}</span>`).join("")}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+      <h3>Chunking Longer Words</h3>
+      <div class="btn-row">
+        ${w.decoding.chunking.map(c => {
+          const clean = c.replace(/-/g, "");
+          return `<div class="word-chip highlight" onclick="speak('${clean}')">${fmtCase(c)} ${speakBtn(clean)}</div>`;
+        }).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Fortnight Sight Words</h2>
+      <div class="btn-row">
+        <button class="btn ${state.flashMode ? 'good' : 'outline'}" id="toggleFlashBtn">${state.flashMode ? "Grid View" : "Quick-Fire Card"}</button>
+        <button class="btn outline" id="shuffleSightBtn">🔀 Shuffle</button>
+        <button class="btn ${state.showGlue ? 'good' : 'outline'}" id="toggleGlueBtn">${state.showGlue ? 'Hide' : 'Show'} Core "Glue" Words</button>
+      </div>
+      ${state.flashMode ? `
+        <div class="big-flashcard">
+          <div class="fc-word">${fmtCase(currentWord)}</div>
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn" onclick="speak('${currentWord}')">🔊 Listen</button>
+            <button class="btn outline" id="prevCardBtn">← Prev</button>
+            <button class="btn good" id="nextCardBtn">Next →</button>
+          </div>
+          <div class="muted" style="margin-top:0.5rem;">Card ${(state.flashIdx % words.length) + 1} of ${words.length}</div>
+        </div>
+      ` : `
+        <div class="flashcard-grid">
+          ${words.map(sw => `<div class="word-chip" onclick="this.classList.toggle('highlight')">${fmtCase(sw)} ${speakBtn(sw)}</div>`).join("")}
+        </div>
+      `}
+      ${state.showGlue ? `
+        <h3 style="margin-top:1rem;">Core "Glue" Sight Words</h3>
+        <div class="flashcard-grid">
+          ${GLUE_WORDS.map(gw => `<div class="word-chip" onclick="this.classList.toggle('highlight')">${fmtCase(gw)} ${speakBtn(gw)}</div>`).join("")}
+        </div>
+      ` : ""}
+    </div>
+  `;
+}
+
+function renderGames(w) {
+  const g = w.games;
+  const gTabs = [
+    ["boggle","Sound Boggle"],
+    ["minpair","Minimal-Pair Quiz"],
+    ["ladder","Word Ladder"],
+    ["odd","Odd One Out"],
+    ["anagrams","Anagrams"]
+  ];
+  let content = "";
+  if (state.gameTab === "boggle") {
+    const tiles = state.boggleTiles || g.boggle.tiles;
+    const currentWord = state.bogglePicked.map(i => tiles[i]).join("");
+    content = `
+      <div class="card">
+        <h2>
+          Sound Boggle
+          <span class="score-badge">Score: ${state.boggleScore} pts (${state.boggleWords.length} words)</span>
+        </h2>
+        <p class="muted" style="margin:0;">${g.boggle.hint} Tap tiles in order to build a word! Bonus: <strong>${g.boggle.bonus}</strong> (+2 pts)</p>
+        <div class="boggle-word-bar">${currentWord ? fmtCase(currentWord) : '<span class="muted" style="font-size:0.9rem;letter-spacing:0;">Tap tiles below…</span>'}</div>
+        <div class="boggle-board">
+          ${tiles.map((t, i) => `
+            <div class="boggle-tile ${g.boggle.bonus.includes(t) ? 'bonus' : ''} ${state.bogglePicked.includes(i) ? 'picked' : ''}" data-btile="${i}">${fmtCase(t)}</div>
+          `).join("")}
+        </div>
+        <div class="btn-row" style="justify-content:center;">
+          <button class="btn good" id="boggleAddBtn">✔ Add Word</button>
+          <button class="btn outline" id="boggleUndoBtn">⌫ Undo</button>
+          <button class="btn outline" id="boggleClearBtn">Clear</button>
+          <button class="btn outline" id="boggleShuffleBtn">🔀 Shuffle</button>
+        </div>
+        ${state.boggleMsg ? `<div class="badge-note" style="text-align:center;">${state.boggleMsg}</div>` : ""}
+        ${state.boggleWords.length ? `
+          <div class="found-words-list">
+            ${state.boggleWords.map(item => `<span class="word-chip matched" style="font-size:0.95rem;padding:0.3rem 0.6rem;" onclick="speak('${item.word.toLowerCase()}')">${fmtCase(item.word)} (+${item.pts})</span>`).join("")}
+          </div>
+        ` : ""}
+        <div class="btn-row" style="justify-content:center;align-items:center;margin-top:0.9rem;">
+          <div class="timer-display" id="timerDisplay">${formatSec(state.timerSec)}</div>
+          <button class="btn good" id="startTimerBtn">▶ Start</button>
+          <button class="btn outline" id="resetTimerBtn">↺ 60s</button>
+        </div>
+      </div>`;
+  } else if (state.gameTab === "minpair") {
+    content = `
+      <div class="card">
+        <h2>
+          Minimal-Pair Listening Quiz
+          <span class="score-badge">Score: ${state.mpScore} / ${state.mpTotal}</span>
+        </h2>
+        <p class="muted" style="margin:0;">${g.minPair.label}: Tap <strong>Play Random Word</strong>, then tap the word you heard!</p>
+        <div class="btn-row">
+          <button class="btn good" id="mpPlayBtn">🎧 Play Random Word</button>
+          <button class="btn outline" id="mpReplayBtn" ${state.mpTarget ? '' : 'disabled'}>🔊 Repeat</button>
+          <button class="btn outline" id="togglePinBtn">Teacher Secret PIN</button>
+        </div>
+        ${state.mpFeedback ? `<div class="badge-note">${state.mpFeedback}</div>` : ""}
+        <div class="flashcard-grid" style="grid-template-columns:repeat(auto-fill,minmax(145px,1fr));">
+          ${g.minPair.pairs.map(([num,wd]) => `<div class="word-chip" data-mp-guess="${wd}"><strong>${num}</strong> = ${fmtCase(wd)} ${speakBtn(wd)}</div>`).join("")}
+        </div>
+        <div id="pinAnswer" class="badge-note hidden"><strong>PIN:</strong> ${g.minPair.pin} &nbsp;(${fmtCase(g.minPair.pinWords)})</div>
+      </div>`;
+  } else if (state.gameTab === "ladder") {
+    content = `
+      <div class="card">
+        <h2>Word Ladder (1-Sound Swap)</h2>
+        <p class="muted" style="margin-top:0;">Tap each box to reveal the next rung and hear the word.</p>
+        <div class="btn-row">
+          ${g.ladder.map((wd, i) => `<div class="word-chip ${i === 0 ? 'highlight' : ''}" data-ladder="${i}">${i === 0 ? fmtCase(wd) : '???'}</div>`).join(" → ")}
+        </div>
+      </div>`;
+  } else if (state.gameTab === "odd") {
+    content = `
+      <div class="card">
+        <h2>Odd One Out</h2>
+        ${g.oddOneOut.map((o, idx) => `
+          <div style="margin-bottom:0.8rem;">
+            <div class="btn-row" style="margin:0.2rem 0;">
+              ${o.words.map(wd => `<span class="word-chip" style="font-size:1.05rem;padding:0.4rem 0.7rem;" data-odd="${idx}" data-word="${wd}">${fmtCase(wd)} ${speakBtn(wd)}</span>`).join("")}
+            </div>
+            <div class="muted" id="oddMsg${idx}"></div>
+          </div>
+        `).join("")}
+      </div>`;
+  } else {
+    content = `
+      <div class="card">
+        <h2>Quick Anagrams</h2>
+        <p class="muted" style="margin-top:0;">Tap a scrambled word to reveal the answer.</p>
+        <div class="flashcard-grid" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr));">
+          ${g.anagrams.map(a => `<div class="word-chip" onclick="const show=this.dataset.s==='1';this.dataset.s=show?'0':'1';this.querySelector('span').textContent=show?'${fmtCase(a.scrambled)}':'${fmtCase(a.answer)}';this.classList.toggle('highlight');if(!show)speak('${a.answer.toLowerCase()}');" data-s="0"><span>${fmtCase(a.scrambled)}</span> ${speakBtn(a.answer.toLowerCase())}</div>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  return `
+    <div class="btn-row" style="margin-bottom:0.75rem;">
+      ${gTabs.map(([id,lbl]) => `<button class="pill ${state.gameTab === id ? 'active' : ''}" data-gametab="${id}">${lbl}</button>`).join("")}
+    </div>
+    ${content}
+  `;
+}
+
+function renderCrossword(w) {
+  const cw = w.crossword;
+  const cells = [];
+  for (let r = 0; r < cw.rows; r++) {
+    for (let c = 0; c < cw.cols; c++) {
+      const ch = cw.grid[r][c];
+      const key = `${w.id}:${r},${c}`;
+      const num = cw.nums[`${r},${c}`];
+      if (!ch) {
+        cells.push(`<div class="cw-cell"></div>`);
+      } else {
+        const val = state.cwVals[key] || "";
+        const st = state.cwStatus[key] || "";
+        cells.push(`
+          <div class="cw-cell white">
+            ${num ? `<span class="cw-num">${num}</span>` : ""}
+            <input class="cw-input ${st}" maxlength="1" data-cw-key="${key}" data-cw-ans="${ch}" value="${val}" aria-label="Crossword square row ${r+1} column ${c+1}" />
+          </div>
+        `);
+      }
+    }
+  }
+  return `
+    <div class="card">
+      <h2>${w.label} Crossword — ${w.theme}</h2>
+      <div class="btn-row">
+        <button class="btn good" id="checkCwBtn">✔ Check Answers</button>
+        <button class="btn" id="revealCwBtn">Reveal Answers</button>
+        <button class="btn outline" id="clearCwBtn">Clear Grid</button>
+        <button class="btn outline" onclick="window.print()">🖨️ Print</button>
+      </div>
+      <div class="cw-wrap">
+        <div class="cw-grid" style="grid-template-columns:repeat(${cw.cols}, 44px);">
+          ${cells.join("")}
+        </div>
+      </div>
+      <div class="cw-clues">
+        <div><h3>Across</h3><ul>${cw.across.map(a => `<li>${a}</li>`).join("")}</ul></div>
+        <div><h3>Down</h3><ul>${cw.down.length ? cw.down.map(d => `<li>${d}</li>`).join("") : '<li class="muted">None this week!</li>'}</ul></div>
+      </div>
+    </div>
+  `;
+}
+
+function renderTheatre(w) {
+  const t = w.theatre;
+  return `
+    <div class="card">
+      <h2>Reader's Theatre: ${t.title}</h2>
+      <div class="btn-row">
+        <button class="btn ${state.roleFilter === 'ALL' ? '' : 'outline'}" data-role="ALL">All Roles</button>
+        ${t.roles.map(r => `<button class="btn ${state.roleFilter === r ? 'warn' : 'outline'}" data-role="${r}">${r}</button>`).join("")}
+      </div>
+      <div>
+        ${t.lines.map(l => {
+          const dim = state.roleFilter !== "ALL" && state.roleFilter !== l.r;
+          const focus = state.roleFilter !== "ALL" && state.roleFilter === l.r;
+          return `
+            <div class="script-line ${dim ? 'dim' : ''} ${focus ? 'focus' : ''}">
+              <div><span class="role-name">${l.r}:</span>${l.t}</div>
+              ${speakBtn(l.t)}
+            </div>`;
+        }).join("")}
+      </div>
+    </div>
+    <div class="card">
+      <h2>Original Limerick ${speakBtn(t.limerick.join(" "))}</h2>
+      <div style="font-size:1.05rem;line-height:1.65;">
+        ${t.limerick.map(line => `<div>${line}</div>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderMaths(w) {
+  const m = w.maths;
+  return `
+    <div class="card">
+      <h2>FS Maths Reading Riddle: ${m.title}</h2>
+      <div class="btn-row">
+        <button class="btn" id="nextClueBtn" ${state.clueStep >= m.clues.length ? 'disabled' : ''}>Reveal Next Clue (${state.clueStep}/${m.clues.length})</button>
+        <button class="btn good" id="toggleMathAnsBtn">${state.showMathAns ? 'Hide Answer' : 'Reveal Answer'}</button>
+      </div>
+      <div style="margin-top:0.75rem;">
+        ${m.clues.slice(0, state.clueStep).map((c, i) => `<div class="badge-note"><strong>Clue ${i+1}:</strong> ${c} ${speakBtn(c)}</div>`).join("")}
+      </div>
+      <h3 style="margin-top:1rem;">Question: ${m.question} ${speakBtn(m.question)}</h3>
+      ${state.showMathAns ? `<div class="badge-note" style="background:var(--good-bg);border-left-color:var(--good);"><strong>Answer:</strong> ${m.answer}</div>` : ""}
+    </div>
+  `;
+}
+
+function renderAlphabet() {
+  const letters = "abcdefghijklmnopqrstuvwxyz".split("");
+  const tabs = [
+    ["chart","Aa–Zz Chart + Sound"],
+    ["matchLetter","Match Capital ↔ small"],
+    ["matchWord","Match UPPER ↔ lower Words"]
+  ];
+
+  let body = "";
+  if (state.alphaTab === "chart") {
+    body = `
+      <div class="card">
+        <h2>Aa–Zz Alphabet & Audio</h2>
+        <div class="btn-row">
+          <button class="btn ${state.audioMode === 'name' ? '' : 'outline'}" id="audioNameBtn">Letter Name (A, B, C)</button>
+          <button class="btn ${state.audioMode === 'keyword' ? 'good' : 'outline'}" id="audioKwBtn">Key Word (b — bus)</button>
+        </div>
+        <p class="muted" style="margin:0.2rem 0 0.7rem;">Tap any letter to hear it. Red tiles highlight tricky look-alikes (<strong>b/d/p/q, n/u/m/w, i/l</strong>).</p>
+        <div class="alpha-grid">
+          ${letters.map(ch => {
+            const disp = state.caseMode === "upper" ? ch.toUpperCase() : state.caseMode === "lower" ? ch : `${ch.toUpperCase()} ${ch}`;
+            const say = state.audioMode === "name" ? ch.toUpperCase() : `${ch.toUpperCase()}, as in ${KEY_WORDS[ch]}`;
+            return `<div class="alpha-tile ${TRICKY_LETTERS.has(ch) ? 'tricky' : ''}" onclick="speak('${say}')">${disp}<span class="alpha-cue">${KEY_WORDS[ch]}</span></div>`;
+          }).join("")}
+        </div>
+      </div>`;
+  } else if (state.alphaTab === "matchLetter") {
+    const sample = ["b","d","p","q","m","n","u","w","i","l"];
+    const right = [...sample].sort((a,b) => a.charCodeAt(0) % 3 - b.charCodeAt(0) % 3 || (a > b ? -1 : 1));
+    body = `
+      <div class="card">
+        <h2>
+          Match Capital ↔ small
+          <span class="score-badge">Matched: ${state.matchedSet.size} / ${sample.length}</span>
+        </h2>
+        <p class="muted">Tap a capital letter on the left, then tap its matching small letter on the right.</p>
+        <div class="match-cols">
+          <div class="match-col-list">
+            ${sample.map(ch => `<div class="word-chip ${state.matchedSet.has(ch)?'matched':''} ${state.matchLeft===ch?'highlight':''}" data-mleft="${ch}">${ch.toUpperCase()}</div>`).join("")}
+          </div>
+          <div class="match-col-list">
+            ${right.map(ch => `<div class="word-chip ${state.matchedSet.has(ch)?'matched':''}" data-mright="${ch}">${ch}</div>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row"><button class="btn outline" id="resetMatchBtn">↺ Reset Game</button></div>
+      </div>`;
+  } else {
+    const right = [...WORD_MATCH_LIST].sort((a,b) => a.length - b.length || b.localeCompare(a));
+    body = `
+      <div class="card">
+        <h2>
+          Match UPPER ↔ lower Words
+          <span class="score-badge">Matched: ${state.matchedSet.size} / ${WORD_MATCH_LIST.length}</span>
+        </h2>
+        <p class="muted">Tap an UPPERCASE word on the left, then tap the matching lowercase word on the right.</p>
+        <div class="match-cols">
+          <div class="match-col-list">
+            ${WORD_MATCH_LIST.map(wd => `<div class="word-chip ${state.matchedSet.has(wd)?'matched':''} ${state.matchLeft===wd?'highlight':''}" style="font-size:0.9rem;padding:0.55rem 0.35rem;" data-mleft="${wd}">${wd.toUpperCase()}</div>`).join("")}
+          </div>
+          <div class="match-col-list">
+            ${right.map(wd => `<div class="word-chip ${state.matchedSet.has(wd)?'matched':''}" style="font-size:0.9rem;padding:0.55rem 0.35rem;" data-mright="${wd}">${wd}</div>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row"><button class="btn outline" id="resetMatchBtn">↺ Reset Game</button></div>
+      </div>`;
+  }
+
+  return `
+    <div class="btn-row" style="margin-bottom:0.75rem;">
+      ${tabs.map(([id,lbl]) => `<button class="pill ${state.alphaTab === id ? 'active' : ''}" data-alphatab="${id}">${lbl}</button>`).join("")}
+    </div>
+    ${body}
+  `;
+}
+
+function renderSigns() {
+  const groups = ["Safety","Shops","Travel & Services"];
+  return `
+    <div class="card">
+      <h2>Everyday UK Signs Gallery</h2>
+      <div class="btn-row">
+        <button class="btn ${state.hideSignLabels ? 'warn' : 'outline'}" id="toggleSignQuizBtn">
+          ${state.hideSignLabels ? 'Show Words' : 'Hide Words (Quiz Mode)'}
+        </button>
+      </div>
+      ${groups.map(g => `
+        <h3>${g}</h3>
+        <div class="grid-3">
+          ${SIGNS.filter(s => s.group === g).map(s => `
+            <div class="sign-card ${s.cls}" onclick="this.querySelector('.lbl').classList.toggle('hidden');speak('${s.label.toLowerCase()}');">
+              <div style="font-size:1.5rem;">${s.icon}</div>
+              <div class="lbl ${state.hideSignLabels ? 'hidden' : ''}">${fmtCase(s.label)}</div>
+              <div class="sign-sub ${state.hideSignLabels ? 'hidden' : ''}">${s.sub}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderForms() {
+  return `
+    <div class="grid-2">
+      <div class="card">
+        <h2>Key Form Words</h2>
+        <p class="muted">Tap any word to highlight or hear it.</p>
+        <div class="flashcard-grid">
+          ${FORM_WORDS.map(fw => `<div class="word-chip" style="font-size:0.98rem;" onclick="this.classList.toggle('highlight')">${fmtCase(fw)} ${speakBtn(fw)}</div>`).join("")}
+        </div>
+      </div>
+      <div class="card">
+        <h2>Practice Form: Community Library Card</h2>
+        <div class="btn-row">
+          <button class="btn outline" id="fillModelBtn">${state.showModelForm ? 'Clear Example' : 'Show Model Answer'}</button>
+        </div>
+        <div class="form-box">
+          <div class="form-field">
+            <label>${fmtCase("FIRST NAME (BLOCK CAPITALS)")}</label>
+            <input class="form-input" value="${state.showModelForm ? 'ALI' : ''}" placeholder="Write first name" />
+          </div>
+          <div class="form-field">
+            <label>${fmtCase("SURNAME / FAMILY NAME")}</label>
+            <input class="form-input" value="${state.showModelForm ? 'KHAN' : ''}" placeholder="Write surname" />
+          </div>
+          <div class="form-field">
+            <label>${fmtCase("NATIONALITY")}</label>
+            <input class="form-input" value="${state.showModelForm ? 'Syrian' : ''}" placeholder="Write nationality" />
+          </div>
+          <div class="form-field">
+            <label>${fmtCase("DATE OF BIRTH (DOB)")}</label>
+            <input class="form-input" value="${state.showModelForm ? '14/05/2008' : ''}" placeholder="DD/MM/YYYY" />
+          </div>
+          <div class="form-field">
+            <label>${fmtCase("ADDRESS & POSTCODE")}</label>
+            <input class="form-input" value="${state.showModelForm ? '12 Oak Road, Sheffield, S1 2AB' : ''}" placeholder="House number, street, postcode" />
+          </div>
+          <div class="form-field">
+            <label>${fmtCase("EMAIL ADDRESS")}</label>
+            <input class="form-input" value="${state.showModelForm ? 'ali.khan@example.com' : ''}" placeholder="name@example.com" />
+          </div>
+          <div class="form-field">
+            <label>${fmtCase("SIGNATURE")}</label>
+            <input class="form-input" value="${state.showModelForm ? 'Ali Khan' : ''}" placeholder="Sign here" />
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function bindWeekEvents(w) {
+  const tf = document.getElementById("toggleFlashBtn");
+  if (tf) tf.onclick = () => { state.flashMode = !state.flashMode; render(); };
+
+  const nx = document.getElementById("nextCardBtn");
+  if (nx) nx.onclick = () => { state.flashIdx++; render(); };
+  const pv = document.getElementById("prevCardBtn");
+  if (pv) pv.onclick = () => { state.flashIdx = (state.flashIdx - 1 + w.decoding.sightWords.length) % w.decoding.sightWords.length; render(); };
+
+  const shuf = document.getElementById("shuffleSightBtn");
+  if (shuf) shuf.onclick = () => { w.decoding.sightWords.sort(() => Math.random() - 0.5); state.flashIdx = 0; render(); };
+
+  const glue = document.getElementById("toggleGlueBtn");
+  if (glue) glue.onclick = () => { state.showGlue = !state.showGlue; render(); };
+
+  document.querySelectorAll("[data-gametab]").forEach(btn => {
+    btn.onclick = () => { stopTimer(); state.gameTab = btn.dataset.gametab; render(); };
+  });
+
+  document.querySelectorAll("[data-btile]").forEach(el => {
+    el.onclick = () => {
+      const idx = Number(el.dataset.btile);
+      const pos = state.bogglePicked.indexOf(idx);
+      if (pos === -1) state.bogglePicked.push(idx);
+      else if (pos === state.bogglePicked.length - 1) state.bogglePicked.pop();
+      render();
+    };
+  });
+  const bAdd = document.getElementById("boggleAddBtn");
+  if (bAdd) bAdd.onclick = () => {
+    const tiles = state.boggleTiles || w.games.boggle.tiles;
+    const wd = state.bogglePicked.map(i => tiles[i]).join("").toUpperCase();
+    if (wd.length < 2) { state.boggleMsg = "Tap at least 2 letters first!"; render(); return; }
+    if (state.boggleWords.some(item => item.word === wd)) {
+      state.boggleMsg = `You already added "${wd}". Try another!`;
+      state.bogglePicked = [];
+      render();
+      return;
+    }
+    const hasBonus = wd.includes(w.games.boggle.bonus);
+    const pts = hasBonus ? 3 : 1;
+    state.boggleWords.push({ word: wd, pts });
+    state.boggleScore += pts;
+    state.bogglePicked = [];
+    state.boggleMsg = hasBonus ? `Nice! "${wd}" uses the bonus ${w.games.boggle.bonus} (+3 pts)!` : `Added "${wd}" (+1 pt)!`;
+    speak(wd.toLowerCase());
+    render();
+  };
+  const bUndo = document.getElementById("boggleUndoBtn");
+  if (bUndo) bUndo.onclick = () => { state.bogglePicked.pop(); render(); };
+  const bClr = document.getElementById("boggleClearBtn");
+  if (bClr) bClr.onclick = () => { state.bogglePicked = []; state.boggleMsg = ""; render(); };
+  const bShuf = document.getElementById("boggleShuffleBtn");
+  if (bShuf) bShuf.onclick = () => {
+    const base = [...(state.boggleTiles || w.games.boggle.tiles)];
+    base.sort(() => Math.random() - 0.5);
+    state.boggleTiles = base;
+    state.bogglePicked = [];
+    state.boggleMsg = "Board shuffled!";
+    render();
+  };
+
+  const mpPlay = document.getElementById("mpPlayBtn");
+  if (mpPlay) mpPlay.onclick = () => {
+    const list = w.games.minPair.pairs;
+    const pick = list[Math.floor(Math.random() * list.length)][1];
+    state.mpTarget = pick;
+    state.mpFeedback = "Listening… tap the word you heard!";
+    speak(pick);
+    render();
+  };
+  const mpRep = document.getElementById("mpReplayBtn");
+  if (mpRep) mpRep.onclick = () => { if (state.mpTarget) speak(state.mpTarget); };
+  document.querySelectorAll("[data-mp-guess]").forEach(el => {
+    el.onclick = () => {
+      const guess = el.dataset.mpGuess;
+      if (!state.mpTarget) { speak(guess); return; }
+      state.mpTotal++;
+      if (guess === state.mpTarget) {
+        state.mpScore++;
+        state.mpFeedback = `✔ Correct! That was "${guess}". Tap Play Random Word for another!`;
+        state.mpTarget = null;
+      } else {
+        state.mpFeedback = `Not quite — you tapped "${guess}". Listen again and try!`;
+        speak(state.mpTarget);
+      }
+      render();
+    };
+  });
+
+  const stBtn = document.getElementById("startTimerBtn");
+  if (stBtn) stBtn.onclick = () => {
+    if (state.timerId) { stopTimer(); stBtn.textContent = "▶ Start"; return; }
+    stBtn.textContent = "⏸ Pause";
+    state.timerId = setInterval(() => {
+      state.timerSec--;
+      const d = document.getElementById("timerDisplay");
+      if (d) d.textContent = formatSec(state.timerSec);
+      if (state.timerSec <= 0) stopTimer();
+    }, 1000);
+  };
+  const rsBtn = document.getElementById("resetTimerBtn");
+  if (rsBtn) rsBtn.onclick = () => { stopTimer(); state.timerSec = 60; render(); };
+
+  const pinBtn = document.getElementById("togglePinBtn");
+  if (pinBtn) pinBtn.onclick = () => { document.getElementById("pinAnswer").classList.toggle("hidden"); };
+
+  document.querySelectorAll("[data-ladder]").forEach(el => {
+    el.onclick = () => {
+      const i = Number(el.dataset.ladder);
+      el.textContent = fmtCase(w.games.ladder[i]);
+      el.classList.add("highlight");
+      speak(w.games.ladder[i]);
+    };
+  });
+
+  document.querySelectorAll("[data-odd]").forEach(el => {
+    el.onclick = () => {
+      const idx = Number(el.dataset.odd);
+      const item = w.games.oddOneOut[idx];
+      const msg = document.getElementById(`oddMsg${idx}`);
+      if (el.dataset.word === item.odd) {
+        el.style.background = "var(--good-bg)";
+        el.style.borderColor = "var(--good)";
+        msg.textContent = "✔ Correct! " + item.reason;
+      } else {
+        el.style.background = "var(--danger-bg)";
+        el.style.borderColor = "var(--danger)";
+        msg.textContent = "Try again!";
+      }
+    };
+  });
+
+  const cwInputs = Array.from(document.querySelectorAll(".cw-input"));
+  cwInputs.forEach((inp, idx) => {
+    inp.oninput = () => {
+      const v = inp.value.toUpperCase().slice(0, 1);
+      inp.value = v;
+      state.cwVals[inp.dataset.cwKey] = v;
+      state.cwStatus[inp.dataset.cwKey] = "";
+      if (v && cwInputs[idx + 1]) cwInputs[idx + 1].focus();
+    };
+  });
+  const checkCw = document.getElementById("checkCwBtn");
+  if (checkCw) checkCw.onclick = () => {
+    cwInputs.forEach(inp => {
+      const val = (inp.value || "").toUpperCase();
+      if (!val) { state.cwStatus[inp.dataset.cwKey] = ""; return; }
+      state.cwStatus[inp.dataset.cwKey] = val === inp.dataset.cwAns ? "ok" : "bad";
+    });
+    render();
+  };
+  const revCw = document.getElementById("revealCwBtn");
+  if (revCw) revCw.onclick = () => {
+    cwInputs.forEach(inp => {
+      state.cwVals[inp.dataset.cwKey] = inp.dataset.cwAns;
+      state.cwStatus[inp.dataset.cwKey] = "ok";
+    });
+    render();
+  };
+  const clrCw = document.getElementById("clearCwBtn");
+  if (clrCw) clrCw.onclick = () => {
+    cwInputs.forEach(inp => {
+      delete state.cwVals[inp.dataset.cwKey];
+      delete state.cwStatus[inp.dataset.cwKey];
+    });
+    render();
+  };
+
+  document.querySelectorAll("[data-role]").forEach(btn => {
+    btn.onclick = () => { state.roleFilter = btn.dataset.role; render(); };
+  });
+
+  const nextClue = document.getElementById("nextClueBtn");
+  if (nextClue) nextClue.onclick = () => { if (state.clueStep < w.maths.clues.length) state.clueStep++; render(); };
+  const mathAns = document.getElementById("toggleMathAnsBtn");
+  if (mathAns) mathAns.onclick = () => { state.showMathAns = !state.showMathAns; render(); };
+}
+
+function bindAlphabet() {
+  document.querySelectorAll("[data-alphatab]").forEach(btn => {
+    btn.onclick = () => {
+      state.alphaTab = btn.dataset.alphatab;
+      state.matchLeft = null;
+      state.matchedSet = new Set();
+      render();
+    };
+  });
+  const an = document.getElementById("audioNameBtn");
+  if (an) an.onclick = () => { state.audioMode = "name"; render(); };
+  const ak = document.getElementById("audioKwBtn");
+  if (ak) ak.onclick = () => { state.audioMode = "keyword"; render(); };
+
+  document.querySelectorAll("[data-mleft]").forEach(el => {
+    el.onclick = () => {
+      const val = el.dataset.mleft;
+      if (state.matchedSet.has(val)) return;
+      state.matchLeft = val;
+      speak(val.length === 1 ? val.toUpperCase() : val);
+      render();
+    };
+  });
+  document.querySelectorAll("[data-mright]").forEach(el => {
+    el.onclick = () => {
+      const val = el.dataset.mright;
+      if (!state.matchLeft || state.matchedSet.has(val)) return;
+      if (state.matchLeft === val) {
+        state.matchedSet.add(val);
+        state.matchLeft = null;
+        render();
+      } else {
+        el.classList.add("wrong");
+        setTimeout(() => el.classList.remove("wrong"), 450);
+      }
+    };
+  });
+  const rm = document.getElementById("resetMatchBtn");
+  if (rm) rm.onclick = () => { state.matchLeft = null; state.matchedSet = new Set(); render(); };
+}
+
+function bindSigns() {
+  const b = document.getElementById("toggleSignQuizBtn");
+  if (b) b.onclick = () => { state.hideSignLabels = !state.hideSignLabels; render(); };
+}
+function bindForms() {
+  const b = document.getElementById("fillModelBtn");
+  if (b) b.onclick = () => { state.showModelForm = !state.showModelForm; render(); };
+}
+
+function formatSec(s) {
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${m}:${rem < 10 ? "0" : ""}${rem}`;
+}
+function stopTimer() {
+  if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+}
+
+document.querySelectorAll("[data-set-tint]").forEach(btn => {
+  btn.onclick = () => {
+    document.body.dataset.tint = btn.dataset.setTint;
+    document.querySelectorAll("[data-set-tint]").forEach(s => s.classList.remove("active"));
+    btn.classList.add("active");
+  };
+});
+document.getElementById("fontUp").onclick = () => {
+  state.fontSize = Math.min(26, state.fontSize + 2);
+  document.documentElement.style.setProperty("--base-size", state.fontSize + "px");
+};
+document.getElementById("fontDown").onclick = () => {
+  state.fontSize = Math.max(14, state.fontSize - 2);
+  document.documentElement.style.setProperty("--base-size", state.fontSize + "px");
+};
+document.querySelectorAll("[data-case]").forEach(btn => {
+  btn.onclick = () => {
+    state.caseMode = btn.dataset.case;
+    document.querySelectorAll("[data-case]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  };
+});
+
+document.getElementById("weekNav").onclick = (e) => {
+  const btn = e.target.closest("[data-week]");
+  if (!btn) return;
+  stopTimer();
+  state.mode = "week";
+  state.weekIdx = Number(btn.dataset.week);
+  state.clueStep = 0;
+  state.showMathAns = false;
+  state.roleFilter = "ALL";
+  state.flashIdx = 0;
+  state.boggleTiles = null;
+  state.bogglePicked = [];
+  state.boggleWords = [];
+  state.boggleScore = 0;
+  state.boggleMsg = "";
+  state.mpTarget = null;
+  state.mpFeedback = "";
+  render();
+};
+
+document.querySelectorAll("#toolkitNav .pill").forEach(btn => {
+  btn.onclick = () => {
+    stopTimer();
+    state.mode = btn.dataset.toolkit;
+    state.matchLeft = null;
+    state.matchedSet = new Set();
+    render();
+  };
+});
+
+render();
+</script>
+</body>
+</html>
